@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nguyễn Quốc Đạt - Dashboard</title>
+  <link rel="stylesheet" href="Text_style.css" />
+</head>
+<body>
+  <!-- Thông tin cá nhân -->
+  <div class="card profile">
+    <img src="avarta.jpg" alt="avatar">
+    <div>
+      <h1>Nguyễn Quốc Đạt</h1>
+      <p>MSSV: 22130032</p>
+    </div>
+  </div>
+
+  <!-- Menu chính -->
+  <div class="card menu">
+    <button id="btnProfile"><img src="Thongtin.jpg" alt="Thông tin"></button>
+    <button id="btnWeather"><img src="Thoitiet.png" alt="Thời tiết"></button>
+    <button id="btnExchange"><img src="Chuyendoi.png" alt="Chuyển đổi"></button>
+    <button id="btnClose"><img src="tat.png" alt="Đóng tất cả"></button>
+  </div>
+
+  <!-- Khung thông tin cá nhân -->
+  <div id="khung1" class="card box-hidden">
+    <h2>🧍‍♂️ Profile</h2>
+    <p><strong>Ngày sinh:</strong> 25/09/2004</p>
+    <p><strong>Sở thích:</strong> Xem anime, chơi game, thể thao.</p>
+  </div>
+
+  <!-- Khung thời tiết -->
+  <div id="khung2" class="card box-hidden">
+    <section class="weather-section">
+      <h2>🌦️ Thời tiết</h2>
+      <div class="weather-input">
+        <input id="cityInput" type="text" placeholder="Nhập tên thành phố..." />
+        <button id="checkWeather">Xem</button>
+      </div>
+      <div id="weatherBox" class="weather-box" style="display:none;">
+        <img id="weatherIcon" alt="icon thời tiết">
+        <div class="weather-info">
+          <h3 id="place"></h3>
+          <p id="temp"></p>
+          <p id="desc"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Khung tỷ giá -->
+  <div id="khung3" class="card box-hidden">
+    <div class="widget">
+      <h2>💵 Tỷ giá USD → 🇻🇳 VND</h2>
+      <div id="rate" class="loading">Đang tải...</div>
+      <div id="updateTime"></div>
+      <button id="reloadRate">🔄 Làm mới</button>
+    </div>
+  </div>
+
+  <script src="code.js"></script>
+</body>
+</html>

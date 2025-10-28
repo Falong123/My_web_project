@@ -1,0 +1,238 @@
+/* ===== Reset & Cấu hình chung ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  --bg-color: linear-gradient(135deg, #e0f2fe, #c7d2fe);
+  background: var(--bg-color);
+  color: #111827;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 10px;
+  transition: background 1s ease;
+}
+
+/* ===== Thẻ Card chung ===== */
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  max-width: 640px;
+  width: 100%;
+  margin-bottom: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Phần hồ sơ ===== */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.profile h1 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.profile p {
+  color: #6b7280;
+}
+
+/* ===== Menu biểu tượng ===== */
+.menu {
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.menu button {
+  background: #f3f4f6;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu button:hover {
+  background: #dbeafe;
+  transform: scale(1.08);
+}
+
+.menu img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* ===== Ẩn khung ban đầu ===== */
+.box-hidden {
+  display: none;
+}
+
+/* ===== Hiệu ứng mở khung (fade + slide) ===== */
+.fade-box {
+  display: block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeSlideIn 0.5s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Phần thời tiết ===== */
+.weather-section {
+  text-align: center;
+}
+
+.weather-input {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.weather-input input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.weather-input input:focus {
+  border-color: #3b82f6;
+}
+
+.weather-input button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.weather-input button:hover {
+  background-color: #2563eb;
+}
+
+.weather-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f9fafb;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.weather-box img {
+  width: 90px;
+  height: 90px;
+}
+
+.weather-info h3 {
+  font-size: 20px;
+  color: #111827;
+}
+
+.weather-info p {
+  font-size: 15px;
+  color: #374151;
+}
+
+/* ===== Phần tỷ giá ===== */
+.widget {
+  text-align: center;
+}
+
+.widget h2 {
+  color: #111827;
+}
+
+#rate {
+  font-size: 24px;
+  color: #2563eb;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+#updateTime {
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ===== Nút chung ===== */
+button {
+  font-family: inherit;
+}
+
+/* ===== Hiệu ứng tải dữ liệu ===== */
+.loading {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* ===== Responsive cho điện thoại ===== */
+@media (max-width: 480px) {
+  .profile {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu {
+    gap: 12px;
+  }
+
+  .menu button {
+    width: 60px;
+    height: 60px;
+  }
+
+  .weather-input {
+    flex-direction: column;
+  }
+
+  .weather-input button {
+    width: 100%;
+  }
+}
